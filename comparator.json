@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OddRamseyCliques.odd_ramsey_clique_constructive_level",
+    "OddRamseyCliques.odd_ramsey_clique_explicit_bound",
+    "OddRamseyCliques.odd_ramsey_clique_subpolynomial_bound",
+    "OddRamseyCliques.odd_ramsey_clique_little_o",
+    "OddRamseyCliques.odd_ramsey_clique_one_color_of_odd_edges",
+    "OddRamseyCliques.no_monochromatic_clique_of_odd_coloring"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

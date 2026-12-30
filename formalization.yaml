@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A Subpolynomial Bound for the Odd-Ramsey Numbers of Cliques (arXiv:2612.11800)"
+  description: >-
+    Self-contained Lean 4 (v4.35.0, pure Mathlib) formalization of Yixuan Zhang
+    (arXiv:2612.11800), proving that for every fixed integer p ≥ 4, the complete graph K_n
+    admits a K_p-odd edge coloring (every copy of K_p has some color appearing on an odd
+    number of its edges) using at most exp(O_p((log n)^((p-1)/p))) = n^{o(1)} colors,
+    extending the subpolynomial bounds previously known only for K_4, K_5, and K_8 to every
+    fixed clique K_p.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C15", "05D10"]
+
+sources:
+  - title: "A subpolynomial bound for the odd-Ramsey numbers of cliques"
+    authors:
+      - "Yixuan Zhang"
+    id: "arXiv:2612.11800"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.11800"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes all main results and Section 1 structural observations of arXiv:2612.11800
+    verbatim over pure Mathlib: the recursive top-down coloring c_H on A_H of size 2^(m^p)
+    and its exact color bound t_H ≤ 2^((2H + 5) m^H) (Eq. 2), Theorem 2.1 (exclusion of
+    even-chromatic copies of K_p via partition-parity refinement, Claim 2.2), Theorem 1.2
+    in explicit finite-n form, O_p((log n)^((p-1)/p)) form, and n^{o(1)} form, plus the
+    Section 1 single-color sufficiency for odd C(p, 2) and non-existence of monochromatic
+    K_p for even C(p, 2). No hypotheses are weakened and no external axioms are introduced.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization compiled and verified on Linux with Lean v4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, and 3-kernel lake comparator (Lean + NanoDa + con-ron)"
+      cost:
+        wall_time: "~30 minutes"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Formalized directly from arXiv:2612.11800v1 TeX source using inductive coordinate paths CoordPath, exact integer recurrence for Eq. (2), and bipartite unordered edge counting for all three cases of Claim 2.2."
+  spend_usd: "subscription-based"
+  notes: "End-to-end pure-Mathlib formalization verified with -DwarningAsError=true and 3-kernel lake comparator."
+
+fidelity:
+  divergences: >-
+    None known. All theorems are stated verbatim over pure Mathlib Sym2 (Fin n) edge
+    colorings and Set.ncard edge counts, with Theorem 1.2 proved both with its explicit
+    finite-n constant and in the paper's asymptotic exp(O_p((log n)^((p-1)/p))) and n^{o(1)}
+    forms.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: >-
+    Verified that Challenge.lean and Solution.lean match statement-for-statement using pure
+    Mathlib types (Sym2, Fin, Finset, Set.ncard, Real.exp, Real.log, Real.rpow) with zero
+    custom definitions in Challenge.lean, zero sorry/admit/native_decide outside Challenge.lean,
+    and strictly standard axioms [propext, Quot.sound, Classical.choice].
+
+alignment:
+  namespace: "OddRamseyCliques"
+  statements:
+    - source: "Theorem 2.1 + Equation (2) (c_{p-1} is K_p-odd on 2^(m^p) vertices with ≤ 2^((2p+3)m^(p-1)) colors)"
+      lean: "OddRamseyCliques.odd_ramsey_clique_constructive_level"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match combining Theorem 2.1 (prop:exclusion) and Eq. (2) (eq:colors) via H = p - 1."
+    - source: "Theorem 1.2 (Explicit finite-n quantitative subpolynomial bound)"
+      lean: "OddRamseyCliques.odd_ramsey_clique_explicit_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact finite-n instantiation with m = max(2, ceil((log_2 n)^(1/p))) for all p ≥ 4 and n ≥ 2."
+    - source: "Theorem 1.2 (Main theorem: f(n, p) ≤ exp(O_p((log n)^((p-1)/p))))"
+      lean: "OddRamseyCliques.odd_ramsey_clique_subpolynomial_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Eq. (1) of Theorem 1.2."
+    - source: "Theorem 1.2 (Subpolynomial consequence: f(n, p) = n^{o(1)})"
+      lean: "OddRamseyCliques.odd_ramsey_clique_little_o"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the n^{o(1)} bound in Eq. (1) of Theorem 1.2."
+    - source: "Section 1 remark (p ≡ 2, 3 (mod 4) ⇒ single color suffices)"
+      lean: "OddRamseyCliques.odd_ramsey_clique_one_color_of_odd_edges"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: whenever C(p, 2) is odd, a 1-coloring is K_p-odd."
+    - source: "Section 1 remark (p ≡ 0, 1 (mod 4) ⇒ no monochromatic K_p)"
+      lean: "OddRamseyCliques.no_monochromatic_clique_of_odd_coloring"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match: whenever C(p, 2) is even, any K_p-odd coloring avoids monochromatic K_p."
+
+acknowledgements: "Built with Lean 4 (v4.35.0) and Mathlib."
